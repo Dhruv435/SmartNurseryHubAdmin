@@ -1,6 +1,10 @@
+// Path: admin/src/App.jsx
+
 import { useState } from "react";
 import AddProductPage from "./pages/AddProductPage";
 import PlantListPage from "./pages/PlantListPage";
+import UserControl from "./pages/UserControl";
+import AdminOrderPage from "./pages/AdminOrdersPage"; // ⬅️ NEW IMPORT: AdminOrderPage
 
 // --- Premium Design System ---
 const BLUR_CLASS_HEADER = "backdrop-blur-2xl bg-gradient-to-r from-white/30 via-white/40 to-white/30 border-y border-white/50 shadow-2xl";
@@ -24,6 +28,16 @@ export default function App() {
   const handleBackToList = () => {
     setEditingPlantId(null);
     setPage("list");
+  };
+  
+  // ⬅️ NEW: handleBackToUserList is added for consistency
+  const handleBackToUserList = () => {
+    setPage("users");
+  };
+  
+  // ⬅️ NEW: handleBackToOrderList is added for consistency
+  const handleBackToOrderList = () => {
+    setPage("orders");
   };
 
   const NavButton = ({ targetPage, label, icon }) => (
@@ -90,10 +104,12 @@ export default function App() {
             </div>
           </div>
 
-          {/* Navigation */}
+          {/* Navigation - ORDER BUTTON ADDED HERE */}
           <nav className="flex space-x-4">
             <NavButton targetPage="home" label="Dashboard" icon="🏠" />
             <NavButton targetPage="list" label="Inventory" icon="🌱" />
+            <NavButton targetPage="users" label="User Control" icon="👥" /> 
+            <NavButton targetPage="orders" label="Admin Orders" icon="📦" /> {/* ⬅️ NEW NAV BUTTON */}
           </nav>
         </div>
       </header>
@@ -101,17 +117,29 @@ export default function App() {
       {/* Page Body */}
       <main className="flex-grow p-6 md:p-12">
         {page === "add" ? (
+          // 1. Add/Edit Product Page
           <AddProductPage 
             editId={editingPlantId} 
             onBackToList={handleBackToList}
           />
         ) : page === "list" ? (
+          // 2. Plant Inventory List Page
           <PlantListPage 
             onEdit={handleEdit}
             onAddNew={handleAddNew}
           />
+        ) : page === "users" ? ( 
+          // 3. User Control Page
+          <UserControl 
+             onBackToList={handleBackToUserList} 
+          />
+        ) : page === "orders" ? (
+           // 4. ⬅️ NEW: Admin Order Page
+          <AdminOrderPage 
+             onBackToList={handleBackToOrderList} // Placeholder prop, usually not needed for a list
+          />
         ) : (
-          /* Home Dashboard Card - Premium Hero Section */
+          /* 5. Home Dashboard Card - Premium Hero Section */
           <div className="max-w-6xl mx-auto">
             <div className={`p-16 rounded-[2.5rem] ${BLUR_CLASS_CARD} text-green-900 flex flex-col justify-center items-center min-h-[75vh] text-center relative overflow-hidden group`}>
               
